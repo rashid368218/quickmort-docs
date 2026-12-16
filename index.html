@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickMort - App Documentation</title>
+    <style>
+        :root {
+            --primary-color: #2F74F5;
+            --secondary-color: #f4f7fb;
+            --text-color: #172438;
+            --nav-bg: #fff;
+            --nav-width: 280px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--nav-width);
+            height: 100vh;
+            background: var(--nav-bg);
+            border-right: 1px solid #e0e6ef;
+            padding: 20px;
+            overflow-y: auto;
+            box-sizing: border-box;
+        }
+
+        nav h1 {
+            font-size: 1.35em;
+            margin: 0 0 18px 0;
+            color: var(--primary-color);
+        }
+
+        nav ul { list-style: none; padding: 0; margin: 0; }
+        nav li { margin-bottom: 6px; }
+
+        nav a {
+            text-decoration: none;
+            color: #3d4d63;
+            font-size: 0.98em;
+            padding: 8px 12px;
+            display: block;
+            border-radius: 6px;
+        }
+
+        nav a:hover { background: #f0f4fa; color: #000; }
+        nav a.active { background: var(--primary-color); color: #fff; font-weight: 700; }
+
+        main { margin-left: var(--nav-width); padding: 40px; }
+
+        section {
+            background: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(20, 36, 58, 0.05);
+            overflow-x: auto;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            margin-top: 0;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+        h3 { color: var(--primary-color); margin-top: 28px; }
+
+        pre {
+            background: #1e2228;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 0.92em;
+        }
+
+        code {
+            font-family: Consolas, "Courier New", monospace;
+            background: #eef3f9;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        pre code { background: none; padding: 0; color: inherit; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        th, td { border: 1px solid #e0e6ef; padding: 12px; text-align: left; vertical-align: top; }
+        th { background: #f7f9fc; }
+
+        ul.features { list-style: none; padding-left: 0; }
+        ul.features li { font-size: 1.05em; margin-bottom: 10px; }
+
+        img { max-width: 100%; height: auto; border-radius: 8px; margin: 16px 0; }
+
+        .note {
+            background: #fffbe6;
+            border: 1px solid #ffe58f;
+            border-left: 5px solid #ffc107;
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin-top: 16px;
+        }
+
+        footer { text-align: center; margin-top: 20px; color: #738096; }
+
+        @media (max-width: 800px) {
+            nav { position: static; width: 100%; height: auto; border-right: none; border-bottom: 1px solid #e0e6ef; }
+            main { margin-left: 0; padding: 16px; }
+            section { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>QuickMort</h1>
+        <ul>
+            <li><a href="#quick-start">Quick Start</a></li>
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#requirements">Compatibility &amp; Requirements</a></li>
+            <li><a href="#folder-structure">Folder Structure</a></li>
+            <li><a href="#usage">Basic Usage (User Guide)</a></li>
+            <li><a href="#demo">Demo Instructions</a></li>
+            <li><a href="#setup">Setup and Installation</a></li>
+            <li><a href="#customization">Customization Guide</a></li>
+            <li><a href="#release">Build for Release</a></li>
+            <li><a href="#troubleshooting">Troubleshooting &amp; FAQ</a></li>
+            <li><a href="#updating">Updating to a New Version</a></li>
+            <li><a href="#third-party">Third-Party Services &amp; Costs</a></li>
+            <li><a href="#credits">Credits &amp; Licenses</a></li>
+            <li><a href="#ai-disclosure">AI Disclosure</a></li>
+            <li><a href="#changelog">Changelog</a></li>
+            <li><a href="#support">Support</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="quick-start">
+            <h2>Quick Start</h2>
+            <ol>
+                <li>Install <strong>Flutter 3.47.2</strong> (stable) and <strong>JDK 17</strong>, then run <code>flutter doctor</code>.</li>
+                <li>Open the <code>quickmort_flutter</code> folder in Android Studio or VS Code.</li>
+                <li>Run <code>flutter pub get</code>. The app does not download any third-party Flutter packages.</li>
+                <li>Start an Android emulator or connect a phone and run <code>flutter run</code>.</li>
+                <li>Before publishing, change the app name, application id, and icons. See <a href="#customization">Customization Guide</a> and <a href="#release">Build for Release</a>.</li>
+            </ol>
+        </section>
+
+        <section id="introduction">
+            <div style="text-align:center; margin-bottom:32px; padding:28px 20px; border-radius:12px; background:linear-gradient(120deg,#0b2748,#1c4f9a);">
+                <img src="logo.jpg" alt="QuickMort logo" style="width:96px; height:96px; border-radius:22px; margin:0 auto 12px; display:block;">
+                <p style="font-size:2.2rem; color:#fff; margin:0;">QuickMort</p>
+                <p style="font-size:1.15rem; color:#e7eef8; margin:8px 0 0;">Mortgage &amp; Home Loan Calculator for Android and iOS</p>
+                <p style="font-size:1.05rem; color:#fff; margin-top:14px;"><strong>Version:</strong> 1.0.0+1</p>
+            </div>
+            <h2>Overview &amp; Introduction</h2>
+            <p>Thank you for purchasing QuickMort. This guide covers how to run the app, what each calculator does, and how to put your own name, package id, icon, splash artwork, and colors on it.</p>
+            <p>QuickMort is an offline Flutter app. It estimates a full monthly housing payment, an amortization schedule, home affordability, a two-loan comparison, extra principal payments, a refinance break-even, property tax, and the time needed to save a down payment. People can save those results on the device. There is no account, no server, no ad SDK, and no currency conversion.</p>
+            <h3>Technical specifications</h3>
+            <table>
+                <tr><th>Item</th><th>Details</th></tr>
+                <tr><td>Platforms</td><td>Android and iOS source. The iOS project targets iOS 15.0 and must be built on macOS.</td></tr>
+                <tr><td>Framework</td><td>Flutter 3.47.2, stable channel</td></tr>
+                <tr><td>Dart</td><td>3.13.2</td></tr>
+                <tr><td>Java JDK</td><td>17</td></tr>
+                <tr><td>Android Gradle Plugin</td><td>9.1.0</td></tr>
+                <tr><td>Kotlin</td><td>2.4.0</td></tr>
+                <tr><td>State</td><td>One app controller shared with the widget tree. No GetX, Provider, or Bloc package.</td></tr>
+                <tr><td>Local storage</td><td>A JSON file, <code>quickmort_store.json</code>, in the app's private files directory</td></tr>
+                <tr><td>Android application ID</td><td><code>com.codedea.quickmort</code></td></tr>
+                <tr><td>Author</td><td>CodeDea</td></tr>
+            </table>
+        </section>
+
+        <section id="features">
+            <h2>Features</h2>
+            <ul class="features">
+                <li><strong>Splash and onboarding</strong> — a branded opening and a three-page introduction shown once.</li>
+                <li><strong>Home</strong> — mortgage card, eight shortcuts, and recent saved calculations.</li>
+                <li><strong>Mortgage calculator</strong> — home price, down payment as an amount or a percent, rate, term in years or months, tax, insurance, PMI, HOA, and an extra monthly cost.</li>
+                <li><strong>Amortization schedule</strong> — monthly principal, interest, and balance, plus yearly summaries. The last payment absorbs rounding residue.</li>
+                <li><strong>Home affordability</strong> — a price estimate from income, debts, and a debt-to-income budget.</li>
+                <li><strong>Loan comparison</strong> — two mortgage options side by side.</li>
+                <li><strong>Extra payment</strong> — how added principal changes the payoff, without changing the contractual payment.</li>
+                <li><strong>Refinance</strong> — payment difference, interest difference, and break-even period.</li>
+                <li><strong>Property tax</strong> — from a rate or from a yearly amount you type.</li>
+                <li><strong>Down payment</strong> — how long savings take to reach a target.</li>
+                <li><strong>Saved calculations</strong> — search, view, edit, rename, delete, and clear all.</li>
+                <li><strong>Light, dark, and system themes</strong> — dark mode uses its own surface and text colors.</li>
+                <li><strong>Currency display</strong> — USD, EUR, GBP, CAD, AUD, PKR, INR, AED, SAR, JPY, and CHF. Changing currency changes the symbol and grouping only.</li>
+                <li><strong>Number formats</strong> — 1,234.56, 1.234,56, or 1 234.56, with 0 to 3 decimal places.</li>
+                <li><strong>Text share</strong> — the system share sheet receives a formatted summary. There is no PDF or CSV file.</li>
+                <li><strong>Payment chart</strong> — the mortgage result shows principal and interest in a donut chart.</li>
+                <li><strong>No third-party Flutter packages</strong> — <code>pubspec.yaml</code> depends on the Flutter SDK only.</li>
+            </ul>
+        </section>
+
+        <section id="requirements">
+            <h2>Compatibility &amp; Requirements</h2>
+            <p>QuickMort has no backend. Calculations and saved items stay on the device. An internet connection is not required to use the app.</p>
+            <table>
+                <tr><th>Requirement</th><th>Details</th></tr>
+                <tr><td>Flutter SDK</td><td>3.47.2 stable, the version this project was built with. Dart 3.13.2.</td></tr>
+                <tr><td>Android</td><td>Android Studio, the Android SDK, JDK 17, Android Gradle Plugin 9.1.0, and Kotlin 2.4.0. Minimum and target SDK versions come from this Flutter SDK.</td></tr>
+                <tr><td>iOS</td><td>Minimum iOS 15.0. Xcode on macOS. This source was prepared on Windows, so the iOS app was not compiled here.</td></tr>
+                <tr><td>Firebase</td><td>Not required</td></tr>
+                <tr><td>Ads or maps</td><td>Not included</td></tr>
+                <tr><td>Publishing</td><td>A Google Play Console account, and an Apple Developer account if you ship on the App Store</td></tr>
+            </table>
+        </section>
+
+        <section id="folder-structure">
+            <h2>Folder Structure</h2>
+            <p>The Flutter project is the <code>quickmort_flutter</code> folder. This guide lives in <code>documentation</code>.</p>
+            <pre><code>quickmort_flutter/
+├── android/                 # Android project, manifest, Kotlin MainActivity
+├── ios/                     # iOS project, Info.plist, AppDelegate.swift
+├── assets/                  # Images and brand logos
+│   └── brand/               # splash_logo.jpg and in_app_logo.jpg
+├── documentation/           # This guide and the images folder
+├── lib/
+│   ├── main.dart
+│   ├── app/                 # App config, controller, and theme scope
+│   ├── core/                # Money, format, storage, theme, shared widgets
+│   ├── models/
+│   ├── services/            # The eight calculators
+│   └── features/            # Screens: home, mortgage, schedule, saved, settings
+├── test/                    # Calculator unit tests and widget tests
+├── pubspec.yaml
+├── README.md
+├── CHANGELOG.md
+├── LICENSES.md
+└── CREDITS.md</code></pre>
+        </section>
+
+        <section id="usage">
+            <h2>Basic Usage (User Guide)</h2>
+            <p>The bottom bar has four tabs: <strong>Home</strong>, <strong>Calculators</strong>, <strong>Saved</strong>, and <strong>Settings</strong>. Calculators, Saved, and Settings each have a back arrow that returns to Home.</p>
+
+            <h3>Home</h3>
+            <ul>
+                <li>The top card opens the <strong>Mortgage Calculator</strong>.</li>
+                <li>The grid opens affordability, comparison, amortization, extra payment, refinance, property tax, and down payment. <strong>More Tools</strong> opens the Calculators tab.</li>
+                <li>Recent saves are listed under the grid. If nothing is saved, the screen says “No saved calculations”.</li>
+            </ul>
+
+            <h3>Mortgage payment</h3>
+            <ol>
+                <li>Enter the home price, down payment, annual interest rate, and term.</li>
+                <li>Down payment can be an amount or a percent. Term can be years or months.</li>
+                <li>Tax, insurance, PMI, HOA, and an additional monthly cost are optional. Leave a field blank if you do not want it. A blank field is not treated as zero.</li>
+                <li>Tap <strong>Calculate</strong>. The result shows the estimated monthly payment, a principal-and-interest chart, and a loan summary.</li>
+                <li>From the result you can save it, share a text summary, or open <strong>View Amortization</strong>.</li>
+            </ol>
+
+            <h3>The other calculators</h3>
+            <ul>
+                <li><strong>Amortization:</strong> monthly rows and a yearly summary, with total principal and total interest. <strong>Export / Share</strong> sends text. It does not create a PDF.</li>
+                <li><strong>Affordability:</strong> income, debts, and a debt-to-income budget.</li>
+                <li><strong>Comparison:</strong> two loans next to each other.</li>
+                <li><strong>Extra payment:</strong> extra principal on top of the regular payment.</li>
+                <li><strong>Refinance:</strong> the current loan against a new loan, including break-even.</li>
+                <li><strong>Property tax:</strong> a rate or a yearly tax amount.</li>
+                <li><strong>Down payment:</strong> savings, a target, and how long it takes.</li>
+            </ul>
+
+            <h3>Saved and settings</h3>
+            <ul>
+                <li><strong>Saved:</strong> search by name. Each item can be viewed, edited, renamed, or deleted. <strong>Clear All Saved</strong> removes every saved calculation.</li>
+                <li><strong>Settings:</strong> Light, Dark, or System theme. Currency and number grouping. Default term and interest rate for new calculators. Those defaults are not live market rates.</li>
+                <li><strong>Reset app data</strong> clears saves, settings, and the introduction, then shows the introduction again.</li>
+            </ul>
+        </section>
+
+        <section id="demo">
+            <h2>Demo Instructions</h2>
+            <table>
+                <tr><th>Demo login email</th><td>Not applicable. There is no login screen.</td></tr>
+                <tr><th>Demo login password</th><td>Not applicable. There are no user accounts.</td></tr>
+            </table>
+            <p>Install the app, pass the splash and the three introduction pages, and you are on Home. Enter any sample price, rate, and term, then tap Calculate. Switch the theme from Settings. Nothing is sent to a server.</p>
+        </section>
+
+        <section id="setup">
+            <h2>Setup and Installation</h2>
+            <ol>
+                <li>Install Flutter 3.47.2 stable and JDK 17. Run <code>flutter doctor</code> and fix what it reports.</li>
+                <li>Open <code>quickmort_flutter</code> in Android Studio.</li>
+                <li>Run <code>flutter pub get</code>.</li>
+                <li>Android: choose a device and run <code>flutter run</code>.</li>
+                <li>iOS, on a Mac: open <code>ios/Runner.xcworkspace</code>, select your signing team, then run the app from Xcode or with <code>flutter run</code>.</li>
+            </ol>
+        </section>
+
+        <section id="customization">
+            <h2>Customization Guide</h2>
+            <p>These are the files opened in Android Studio for a reskin. Highlighted lines are the values you replace. Do not add a third-party rename or icon package. This project is written to stay on the Flutter SDK only.</p>
+
+            <h3>1. Change the Android app name</h3>
+            <p>Open <code>android/app/src/main/AndroidManifest.xml</code> and change <code>android:label</code>.</p>
+            <img src="change_app_name.png" alt="AndroidManifest.xml with android:label QuickMort highlighted">
+
+            <h3>2. Change the iOS app name</h3>
+            <p>Open <code>ios/Runner/Info.plist</code> and change <code>CFBundleDisplayName</code> and <code>CFBundleName</code>.</p>
+            <img src="ios_app_name.png" alt="Info.plist with both QuickMort name strings highlighted">
+
+            <h3>3. Change the name inside the app</h3>
+            <p>Open <code>lib/app/app_config.dart</code>. <code>appName</code> and <code>company</code> are the words shown in the product. The subtitle is the line under the name on the splash screen.</p>
+            <img src="app_config.png" alt="app_config.dart with appName and company highlighted">
+
+            <h3>4. Change the Android package name</h3>
+            <p>In <code>android/app/build.gradle.kts</code>, change <code>namespace</code> and <code>applicationId</code> to the same new id.</p>
+            <img src="change_package_name.png" alt="build.gradle.kts with namespace and applicationId highlighted">
+            <p>Then move <code>android/app/src/main/kotlin/com/codedea/quickmort/MainActivity.kt</code> into the matching folders and change its <code>package</code> line. If you also change the method-channel name, change it in all three of these files or sharing and storage will fail:</p>
+            <ul>
+                <li><code>MainActivity.kt</code> — <code>com.codedea.quickmort/platform</code></li>
+                <li><code>ios/Runner/AppDelegate.swift</code> — the same channel name</li>
+                <li><code>lib/app/app_config.dart</code> — <code>platformChannel</code></li>
+            </ul>
+            <p>You can change the application id and leave the channel string as it is. The channel does not have to equal the application id. It only has to be the same string on Android, iOS, and Dart.</p>
+
+            <h3>5. Change the iOS bundle id</h3>
+            <p>In <code>ios/Runner.xcodeproj/project.pbxproj</code>, change the Runner <code>PRODUCT_BUNDLE_IDENTIFIER</code>. Keep the test target as that id plus <code>.RunnerTests</code>. On a Mac you can instead set the Bundle Identifier in Xcode on the Runner target.</p>
+            <img src="ios_bundle_id.png" alt="project.pbxproj with the Runner bundle identifier highlighted">
+
+            <h3>6. Change the launcher icon</h3>
+            <img src="update_app_icon.png" alt="QuickMort launcher logo and where the icon files live">
+            <div class="note">After you replace the icon PNG files, uninstall the app from the phone and install it again. Android keeps the old launcher icon until you do.</div>
+
+            <h3>7. Change the splash and in-app logo</h3>
+            <img src="edit_splash_screen.png" alt="Splash logo and the asset files that feed the splash screen">
+            <p>Onboarding pictures are <code>assets/image1.png</code>, <code>assets/image2.png</code>, and <code>assets/image3.png</code>. The home header photo is <code>assets/home_image.png</code>. Replace a file and keep its name. Stop the app and run it again. Hot reload will not show a new asset.</p>
+
+            <h3>8. Change colors</h3>
+            <p>Brand colors are in <code>lib/core/theme/quickmort_palette.dart</code>. The light theme and the dark theme are separate. Change both if you want the new color in dark mode too.</p>
+            <img src="change_theme_colors.png" alt="quickmort_palette.dart with the light-theme blue and button color highlighted">
+        </section>
+
+        <section id="release">
+            <h2>Build for Release</h2>
+            <h3>Android</h3>
+            <p>Create your own upload keystore and <code>android/key.properties</code>. Do not ship that file or the keystore in a public download. If <code>key.properties</code> is missing, the release build is signed with the debug key and Google Play will reject it.</p>
+            <p>The property names this project reads are <code>storeFile</code>, <code>storePassword</code>, <code>keyAlias</code>, and <code>keyPassword</code>. Follow the <a href="https://docs.flutter.dev/deployment/android#sign-the-app">Flutter Android signing guide</a> for how to create the keystore.</p>
+            <pre><code>flutter build appbundle --release
+flutter build apk --release</code></pre>
+            <h3>iOS</h3>
+            <pre><code>flutter build ios --release</code></pre>
+            <p>Then open <code>ios/Runner.xcworkspace</code> in Xcode, archive, and upload with your Apple team.</p>
+        </section>
+
+        <section id="troubleshooting">
+            <h2>Troubleshooting &amp; FAQ</h2>
+            <p>Start with <code>flutter doctor</code>. Then:</p>
+            <pre><code>flutter clean
+flutter pub get</code></pre>
+            <table>
+                <tr><th>What you see</th><th>What to do</th></tr>
+                <tr><td><code>No file or variants found for asset</code></td><td>A path in <code>pubspec.yaml</code> does not exist. Only list files that are really in <code>assets</code>.</td></tr>
+                <tr><td>Gradle asks for Java 17</td><td>Install JDK 17 and select it as the Gradle JDK in Android Studio.</td></tr>
+                <tr><td>The new icon does not show</td><td>Uninstall the app, then install it again. Launchers cache icons.</td></tr>
+                <tr><td>A replaced image does not show</td><td>Stop the app and run it again. Hot reload does not reload assets.</td></tr>
+                <tr><td>Share or save fails after a package rename</td><td>The method-channel string must match in <code>MainActivity.kt</code>, <code>AppDelegate.swift</code>, and <code>app_config.dart</code>.</td></tr>
+                <tr><td>iOS build on Windows</td><td>Expected. iOS compiles only on macOS with Xcode.</td></tr>
+            </table>
+            <h3>FAQ</h3>
+            <p><strong>Does it need a server or Firebase?</strong><br>No. Data stays in <code>quickmort_store.json</code> on the device.</p>
+            <p><strong>Is there a demo login?</strong><br>No. There are no accounts.</p>
+            <p><strong>Does it export PDF?</strong><br>No. Share sends a text summary through the phone's share sheet.</p>
+            <p><strong>Does changing currency convert the money?</strong><br>No. 100 stays 100. Only the symbol and the grouping change.</p>
+            <p><strong>Are there ads or extra languages?</strong><br>No. The interface is English. There is no ad SDK.</p>
+            <p><strong>Is this financial advice?</strong><br>No. Results are estimates from the numbers the person types. The legal screen in the app says the same thing.</p>
+        </section>
+
+        <section id="updating">
+            <h2>Updating to a New Version</h2>
+            <ol>
+                <li>Read the <a href="#changelog">changelog</a>.</li>
+                <li>Keep your own name, application id, icons, and colors aside before you copy new source over the project.</li>
+                <li>Run <code>flutter pub get</code>, then <code>flutter analyze</code> and <code>flutter test</code>.</li>
+            </ol>
+            <p>Saved data uses schema version 1. A newer file is not overwritten by an older app.</p>
+        </section>
+
+        <section id="third-party">
+            <h2>Third-Party Services &amp; Costs</h2>
+            <p>Running QuickMort does not require a paid API, ad account, or font subscription.</p>
+            <table>
+                <tr><th>Service</th><th>Needed for</th><th>Cost</th></tr>
+                <tr><td>Google Play Console</td><td>Publishing the Android app</td><td>Google's developer registration fee</td></tr>
+                <tr><td>Apple Developer Program</td><td>Publishing on the App Store and installing on a physical iPhone</td><td>Apple's membership fee</td></tr>
+                <tr><td>Flutter, Dart, Kotlin, Material Icons</td><td>Building the app</td><td>No purchase. Their licenses are in <code>LICENSES.md</code>.</td></tr>
+            </table>
+        </section>
+
+        <section id="credits">
+            <h2>Credits &amp; Licenses</h2>
+            <table>
+                <tr><th>Item</th><th>Used for</th><th>License</th></tr>
+                <tr><td>QuickMort source and brand artwork</td><td>The application you purchased</td><td>Your CodeCanyon license</td></tr>
+                <tr><td>Flutter and Dart</td><td>Framework and language</td><td>BSD 3-Clause</td></tr>
+                <tr><td>Material Icons</td><td>Icons, through <code>uses-material-design</code></td><td>Apache 2.0</td></tr>
+                <tr><td>Kotlin and Android Gradle Plugin</td><td>Android build</td><td>Apache 2.0</td></tr>
+            </table>
+            <p>There are no runtime Flutter packages beyond the SDK. <code>flutter_test</code> is a development tool from the same SDK. Full notes are in <code>LICENSES.md</code> and <code>CREDITS.md</code>.</p>
+        </section>
+
+        <section id="ai-disclosure">
+            <h2>AI Disclosure</h2>
+            <p>Parts of the source code and this documentation were drafted with an AI coding assistant. The calculations, screens, and tests in the project were reviewed against that source before release.</p>
+        </section>
+
+        <section id="changelog">
+            <h2>Changelog</h2>
+            <h3>1.0.0</h3>
+            <ul>
+                <li>First release.</li>
+                <li>Offline mortgage, amortization, affordability, comparison, extra payment, refinance, property tax, and down-payment calculators.</li>
+                <li>Local save, rename, search, edit, and delete.</li>
+                <li>Light, dark, and system themes.</li>
+                <li>Currency symbols and number formats, without exchange conversion.</li>
+                <li>Text sharing. No PDF export.</li>
+                <li>Android application id <code>com.codedea.quickmort</code> and launcher icons from the brand logo.</li>
+                <li>Unit tests for the calculators and widget tests for navigation, validation, results, save, delete, and theme.</li>
+            </ul>
+        </section>
+
+        <section id="support">
+            <h2>Support &amp; Contact</h2>
+            <p>CodeCanyon comments and the support tab cover bugs in this source. New features and reskin work are not included.</p>
+            <p><strong>Email:</strong> <a href="mailto:rashid368218@gmail.com">rashid368218@gmail.com</a><br>
+            <strong>WhatsApp:</strong> <a href="https://wa.me/923308581144">+92 3308581144</a></p>
+        </section>
+
+        <footer>
+            <p>QuickMort by CodeDea. Estimates only. Not a loan offer and not financial advice.</p>
+        </footer>
+    </main>
+    <script>
+        const navLinks = document.querySelectorAll("nav a");
+        navLinks.forEach(link => {
+            link.addEventListener("click", function () {
+                navLinks.forEach(item => item.classList.remove("active"));
+                this.classList.add("active");
+            });
+        });
+    </script>
+</body>
+</html>
